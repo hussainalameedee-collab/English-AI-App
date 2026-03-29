@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Grammar App</title>
+
+<style>
+body {
+    background:#121212;
+    color:white;
+    text-align:center;
+    font-family:Arial;
+}
+input, button {
+    padding:10px;
+    border:2px solid #bfa15a;
+    background:#121212;
+    color:white;
+    margin:5px;
+}
+h1, h2 { color:#bfa15a; }
+
+.box {
+    border:1px solid #bfa15a;
+    margin:10px;
+    padding:10px;
+}
+
+.small-btn {
+    padding:5px;
+    font-size:12px;
+}
+
+.hidden {
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📘 Grammar App</h1>
+
+<input id="q" placeholder="اكتب سؤالك">
+<br>
+<button onclick="ask()">اسأل</button>
+
+<h3 id="answer"></h3>
+
+<!-- زر إظهار الأسئلة -->
+<button onclick="toggleQuestions()">📋 عرض الأسئلة المتاحة</button>
+
+<div id="questionsBox" class="hidden">
+    <h2>الأسئلة المتاحة</h2>
+    <div id="questions"></div>
+</div>
+
+<script>
+
+// قاعدة بيانات مفصلة
+let qa = {
+    "present": "✅ المضارع التام (Present Perfect):\nيستخدم لوصف حدث بدأ في الماضي وما زال له تأثير الآن.\nمثال: I have finished my homework.",
+    "past": "✅ الماضي التام (Past Perfect):\nحدث حصل قبل حدث آخر في الماضي.\nمثال: I had eaten before he arrived.",
+    "passive": "✅ المبني للمجهول (Passive Voice):\nنستخدمه لما الفاعل غير مهم أو غير معروف.\nمثال: The book was written by Ali.",
+    "future": "✅ المستقبل (Future):\nلتحدث عن شيء سيحدث لاحقاً.\nمثال: I will study tomorrow.",
+    "gerund": "✅ Gerund:\nالفعل + ing يعمل كاسم.\nمثال: Swimming is fun.",
+    "infinitive": "✅ Infinitive:\nto + الفعل.\nمثال: I want to learn English.",
+    "condition1": "✅ الشرط الأول:\nIf + present, will + فعل.\nمثال: If you study, you will pass.",
+    "condition2": "✅ الشرط الثاني:\nIf + past, would + فعل.\nمثال: If I were rich, I would buy a car.",
+    "condition3": "✅ الشرط الثالث:\nIf + past perfect, would have + فعل.\nمثال: If I had studied, I would have passed.",
+    "comparative": "✅ التفضيل (Comparative):\nAdj + er / more + adj.\nمثال: She is taller than me.",
+    "superlative": "✅ الأقصى (Superlative):\nThe + adj + est / the most + adj.\nمثال: He is the smartest in class.",
+    "adverbs": "✅ الظروف (Adverbs):\nتصف الفعل.\nمثال: She runs quickly.",
+    "prepositions": "✅ حروف الجر (Prepositions):\nمثال: The book is on the table.",
+    "articles": "✅ أدوات التعريف والنكرة (Articles):\nA / An / The.\nمثال: I saw a cat.",
+    "modal_can": "✅ Can:\nللدلالة على القدرة.\nمثال: I can swim.",
+    "modal_must": "✅ Must:\nللدلالة على الضرورة.\nمثال: You must wear a seatbelt.",
+    "modal_should": "✅ Should:\nللنصيحة.\nمثال: You should study more.",
+    "question_words": "✅ كلمات السؤال:\nWhat, Where, When, Why, How.\nمثال: Where are you?",
+    "present_continuous": "✅ المضارع المستمر:\nam/is/are + verb + ing.\nمثال: I am studying now.",
+    "past_continuous": "✅ الماضي المستمر:\nwas/were + verb + ing.\nمثال: They were playing football.",
+    "future_continuous": "✅ المستقبل المستمر:\nwill be + verb + ing.\nمثال: She will be traveling tomorrow.",
+    "present_perfect_continuous": "✅ المضارع التام المستمر:\nhave/has been + verb + ing.\nمثال: I have been studying for 2 hours.",
+    "past_perfect_continuous": "✅ الماضي التام المستمر:\nhad been + verb + ing.\nمثال: She had been waiting before he came.",
+    "direct_speech": "✅ الكلام المباشر:\nShe said: 'I am tired.'",
+    "indirect_speech": "✅ الكلام غير المباشر:\nShe said that she was tired.",
+    "question_tag": "✅ Question Tag:\nYou are coming, aren't you?",
+    "countable_uncountable": "✅ الأسماء المعدودة وغير المعدودة:\nI have some apples / I have some water."
+};
+
+// عرض الأسئلة
+function loadQuestions() {
+    let div = document.getElementById("questions");
+    div.innerHTML = "";
+
+    for (let q in qa) {
+        div.innerHTML += `
+        <div class="box">
+            ${q}
+            <br>
+            <button class="small-btn" onclick="useQuestion('${q}')">تجربة</button>
+        </div>`;
+    }
+}
+
+// زر تجربة
+function useQuestion(q) {
+    document.getElementById("q").value = q;
+}
+
+// سؤال
+function ask() {
+    let q = document.getElementById("q").value.toLowerCase();
+    document.getElementById("answer").innerText =
+        qa[q] || "❌ ماكو جواب";
+}
+
+// إظهار/إخفاء
+function toggleQuestions() {
+    let box = document.getElementById("questionsBox");
+    box.classList.toggle("hidden");
+}
+
+// تحميل أولي
+loadQuestions();
+
+</script>
+
+</body>
+</html>
